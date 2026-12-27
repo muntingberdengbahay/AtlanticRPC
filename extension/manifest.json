@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Atlantic Presence",
+  "version": "0.2.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsn8ctqG06ql4Q7QHT/wjGBaU3FjorMLXQRF8TP7/RiFt50wo2oIO0BlhIkGEVlskQqKluVzTRXVsrJ1j+BFD1jEyUoEaG1413ISjYYwFi56twrLRZmIyOz2J5YhT8a+FKh16TF7ZzDqJzNSbljWIgdR1w62QPzuScP2PjEZtCrUzJJzy2RU2wgSpurNH9TCHmgFXzZfPbBJRYlKgY4qxITwPhaICANdB167COrOD6xC7lfw7zxw8vsWFR8DG5+stifbUGdOio+rKK5i5/siuMT1/tr4Tn8xc2Xz65xagiGMJZUX+UwqFx//2PuqZxzGJJXD0fPNtDeellPhI+dEKGwIDAQAB",
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "Atlantic Presence"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://atlantic.bz/*",
+        "https://www.atlantic.bz/*"
+      ],
+      "js": [
+        "presence.js"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+const assert=require('assert');
+let timer,tip,tab;
+const sent=[],ev=()=>({addListener(fn){this.fire=fn}});
+const port={onMessage:ev(),onDisconnect:ev(),postMessage(m){sent.push(m)}};
+global.setTimeout=(fn,ms)=>{assert(ms>=30000);timer=fn};
+global.chrome={action:{setTitle(x){tip=x.title},setBadgeText(){}},runtime:{onConnect:{addListener(fn){tab=fn}},connectNative(){return port}}};
+require('./extension/worker.js');
+const page={sender:{tab:{}},name:'atlantic',onMessage:ev(),onDisconnect:ev()};
+tab(page);page.onMessage.fire({details:'Show S1E1'});
+port.onMessage.fire({serial:1,ok:true,retrySeconds:30,info:'TMDB Timeout'});
+assert(tip.includes('Timeout'));timer();assert.equal(sent.length,2);
+port.onMessage.fire({serial:2,ok:true,info:'Poster'});
+assert(tip.includes('Poster'));console.log('Retry passed');

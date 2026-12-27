@@ -1,0 +1,9 @@
+{
+  "name": "bz.atlantic.presence",
+  "description": "Atlantic Discord Presence",
+  "path": "MoviePresence.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://ipbilncldbjiddddgjjahmeghgijgool/"
+  ]
+}

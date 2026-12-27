@@ -1,0 +1,28 @@
+﻿const vm=require('vm'),assert=require('assert');
+const v={duration:7731,currentTime:6,paused:false,readyState:4,playbackRate:1};
+const ctx={location:{pathname:'/watch/843'},document:{title:'Watch Example (2026) Online Free - Atlantic',querySelector:()=>null,querySelectorAll:s=>s==='video'?[v]:[]},navigator:{}};
+vm.runInNewContext(require('fs').readFileSync('extension/presence.js','utf8').split('let port,previous')[0],ctx);
+let a=ctx.movie();
+console.log(a);assert.equal(a.details,'Example');assert.equal(a.state,'2026 • 128 minutes');assert.equal(a.end-a.start,7731);
+v.paused=true;assert(!ctx.movie().end);ctx.location.pathname='/watch/9384';ctx.document.title='Second Film | Atlantic';assert.equal(ctx.movie().details,'Second Film');
+ctx.location.pathname='/';assert.equal(ctx.movie().details,'Browsing Movies');
+let onTab, sent=[];
+const event=()=>({addListener(f){this.fire=f}});
+global.chrome={action:{setTitle(){},setBadgeText(){}},runtime:{onConnect:{addListener(f){onTab=f}},connectNative(){return {onMessage:event(),onDisconnect:event(),postMessage(m){sent.push(m)},disconnect(){}}}}};
+require('./extension/worker.js');
+function openTab(data){let t={name:'atlantic',sender:{tab:{}},onMessage:event(),onDisconnect:event()};onTab(t);t.onMessage.fire(data);return t;}
+const t=openTab(a),b=openTab(ctx.movie());assert.equal(sent.length,1);t.onDisconnect.fire();assert.equal(sent[1].details,'Browsing Movies');b.onDisconnect.fire();assert(sent[2].clear);console.log('Passed');
+ctx.location.pathname='/watch/843';
+ctx.document.title='Watching In the Mood for Love — Atlantic';
+ctx.document.querySelector=s=>s.includes('h1')?{textContent:'Player'}:null;
+Object.assign(v,{paused:false,duration:5913.458333,currentTime:3991.619034});
+const observed=ctx.movie();
+assert.equal(observed.details,'In the Mood for Love');
+assert.equal(observed.state,'98 minutes');
+assert(Math.abs(Date.now()/1000-observed.start-v.currentTime)<1);
+assert(Math.abs(observed.end-Date.now()/1000-(v.duration-v.currentTime))<1);
+assert(!observed.poster);
+ctx.navigator.mediaSession={metadata:{artwork:[{src:'https://image.tmdb.org/t/p/w500/example.jpg'}]}};
+assert(ctx.movie().poster);
+console.log(observed);
+assert.equal(observed.movieId,843);
